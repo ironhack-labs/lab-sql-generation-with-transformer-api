@@ -1,0 +1,24 @@
+Objective: 
+The main objective is to translate human-readable questions into syntactically correct and logically sound SQL queries, leveraging the capabilities of a large language model fine-tuned for code and structured data tasks. This aims to assist developers, analysts, and non-technical users in querying databases without writing SQL manually.
+
+Model Selection and Loading Strategy: 
+The chosen model, defog/sqlcoder-7b-2, is a 7-billion parameter model specifically trained for SQL and natural language tasks. The code intelligently handles memory constraints by offering two loading modes:
+
+Float16 Mode: If the GPU has more than 15GB of available memory, the model loads in half-precision (torch.float16) for optimized speed and lower VRAM usage.
+
+8-bit Mode: If memory is constrained, the model loads in 8-bit quantized format (load_in_8bit=True), reducing memory usage at the cost of slightly slower computation.
+
+This conditional setup ensures flexibility and efficiency across different hardware environments.
+
+Prompt Design and Instructions
+A well-structured prompt plays a key role in steering the model’s output:
+
+Task Description: Clear instruction to generate a SQL query.
+
+Guidelines: Additional logic rules are specified, such as how revenue and cost should be calculated.
+
+Database Schema: An explicit description of the available tables and their relationships, simulating real-world scenarios.
+
+Output Format: The expected output is bracketed with [SQL] tags, which simplifies parsing in downstream applications.
+
+This prompt ensures the model respects both the business logic and structural constraints of the database.
