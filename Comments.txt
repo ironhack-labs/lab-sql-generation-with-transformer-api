@@ -1,0 +1,1 @@
+I found that Instructions are mandatory in order to make the querys answwered; other way It would return"I don´t Know"
